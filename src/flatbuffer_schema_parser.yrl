@@ -91,6 +91,21 @@ get_type({_Token, _Line, "ulong"})  -> ulong;
 get_type({_Token, _Line, "float"})  -> float;
 get_type({_Token, _Line, "double"}) -> double;
 get_type({_Token, _Line, "string"}) -> string;
+% Scalar type aliases accepted by flatc (see the FlatBuffers schema grammar):
+% byte/int8, ubyte/uint8, short/int16, ushort/uint16, int/int32, uint/uint32,
+% float/float32, long/int64, ulong/uint64, double/float64. They resolve to the
+% canonical type, so everything downstream (sizes, alignment, defaults, codegen)
+% is unchanged.
+get_type({_Token, _Line, "int8"})    -> byte;
+get_type({_Token, _Line, "uint8"})   -> ubyte;
+get_type({_Token, _Line, "int16"})   -> short;
+get_type({_Token, _Line, "uint16"})  -> ushort;
+get_type({_Token, _Line, "int32"})   -> int;
+get_type({_Token, _Line, "uint32"})  -> uint;
+get_type({_Token, _Line, "int64"})   -> long;
+get_type({_Token, _Line, "uint64"})  -> ulong;
+get_type({_Token, _Line, "float32"}) -> float;
+get_type({_Token, _Line, "float64"}) -> double;
 get_type({_Token, _Line, Value})    -> list_to_binary(Value).
 
 add_def({Defs, Opts}, Def) -> {maps:merge(Defs, Def), Opts}.
